@@ -1,0 +1,24 @@
+name: CI Pipeline
+on: push
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deps
+        run: npm install
+      - name: AI lint check
+        run: |
+          # WASTE: Using OpenAI for linting
+          node scripts/ai-lint.js --provider openai --task lint
+      - name: Build
+        run: npm run build
+
+  ai-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: AI code review step
+        run: |
+          # Uses GPT to review code style
+          curl -X POST openai.com/v1/chat/completions -d '{"task": "lint and format code"}'

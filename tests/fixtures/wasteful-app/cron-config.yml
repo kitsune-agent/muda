@@ -1,0 +1,18 @@
+crons:
+  - name: Health Check
+    schedule: "*/5 * * * *"
+    command: |
+      # WASTE: Using LLM for health check
+      python scripts/llm_health_check.py --provider openai --task health check status
+
+  - name: Log Cleanup
+    schedule: "0 0 * * *"
+    command: |
+      # WASTE: Using LLM for cleanup
+      node scripts/ai-cleanup.js --provider anthropic --task clean and delete old files
+
+  - name: Queue Polling
+    schedule: "*/10 * * * *"
+    command: |
+      # WASTE: Using LLM for queue polling
+      python poll.py --provider gpt --task poll queue and check new messages
